@@ -1,9 +1,9 @@
 const express = require('express');
-const router = express.router();
+const router = express.Router();
 
-const{createuser, loginuser} = require('../Controller/UserService')
+const{createUser, loginUser} = require('../Controller/UserService')
 
-router.post('/create_user', createuser);
-router.post('/login', loginuser);
+router.post('/create_user', createUser);
+router.post('/login', loginUser);
 
-moudle.exports = router
+module.exports = router

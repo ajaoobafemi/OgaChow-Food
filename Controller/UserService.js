@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const bcrypt = require('bcrypt');
 const userModel = require("../Model/UserModel");
 
 //Create a new user
@@ -25,7 +26,12 @@ const createUser = async(req, res) => {
     const hashedPassword = await bcrypt.hash(password, 3);
 
     //Create User
-    const user = new userModel({username, email, password, phone, gender});
+    const user = new userModel({username,
+      email,
+      password: hashedPassword,
+      phone,
+      gender
+    });
     await user.save();
     return res.status(201).json({message: "User Created Succesfully", user})
   }
@@ -35,7 +41,7 @@ const createUser = async(req, res) => {
 };
 
 //Login User
-const loginuser = async(req, res) => {
+const loginUser = async(req, res) => {
   try{
     const{email, password} = req.body;
 
@@ -57,6 +63,6 @@ const loginuser = async(req, res) => {
 };
 
 module.exports = {
-  createuser,
-  loginuser
+  createUser,
+  loginUser
 }

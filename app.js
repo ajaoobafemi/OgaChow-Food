@@ -1,8 +1,8 @@
 const express = require('express');
 const app = express();
 
-const connectDB = require('../Config/Database');
-const userRoutes = require('../Routes/UserRoutes')
+const connectDB = require('./Config/Database');
+const userRoutes = require('./Routes/UserRoutes')
 require('dotenv').config();
 
 //Connect to database
